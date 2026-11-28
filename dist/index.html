@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="so">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6938db">
+<meta name="description" content="Samee oo maamul jadwalkaaga toddobaadlaha ah.">
+<title>Magic — Jadwal toddobaadle</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<body>
+<header class="top"><div class="shell top-inner">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span>Magic <span class="brand-spark" aria-hidden="true">✦</span></div>
+  <div class="zone"><i></i> Waqtiga Soomaaliya</div>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div><p class="eyebrow"><span aria-hidden="true">▦</span> QORSHEE TODDOBAADKAAGA</p><h1>Jadwalkayga</h1><p class="subtitle">Jadwalkaaga toddobaadlaha ah, Sabti ilaa Jimco.</p></div>
+    <div class="actions"><button id="print" class="secondary" type="button"><span data-icon="print"></span> Daabac</button><button id="add" class="primary" type="button"><span data-icon="plus"></span> Ku dar hawl</button></div>
+  </section>
+  <section class="board" aria-labelledby="week-title">
+    <div class="board-head"><div class="week-title"><span class="week-icon" data-icon="calendar"></span><div><h2 id="week-title">Jadwalka toddobaadka</h2><p id="week-range"></p></div></div><div id="count" class="count" aria-live="polite"></div></div>
+    <div class="filter-bar" aria-label="Qaybaha jadwalka"><span class="filter-label"><span data-icon="filter"></span> Qaybaha</span><div id="filters" class="filters"></div></div>
+    <div id="week" class="week"></div>
+  </section>
+  <section id="start" class="start" aria-labelledby="start-title"><div class="start-copy"><span class="start-icon" aria-hidden="true">✦</span><div><h2 id="start-title">Dooro sida aad ku bilaabayso</h2><p>Hadda waxaad arkaysaa tusaalaha ardayga. Waad isticmaali kartaa ama jadwal madhan ayaad ka bilaabi kartaa.</p></div></div><div class="actions"><button id="blank" class="secondary" type="button">Jadwal madhan</button><button id="sample" class="primary" type="button">Tusaale arday</button></div></section>
+  <footer><span><span data-icon="save"></span> Jadwalka waxaa lagu kaydiyaa biraawsarkan.</span><span id="status" role="status"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="task-form">
+    <div class="dialog-head"><h2 id="editor-title">Ku dar hawl</h2><button id="close" class="icon-button" type="button" aria-label="Xir"><span data-icon="close"></span></button></div>
+    <label for="task-name">Magaca hawsha</label><input id="task-name" name="title" type="text" required maxlength="100" placeholder="Tusaale: Akhris" autofocus>
+    <div class="fields"><div><label for="category">Qaybta</label><select id="category" name="category"></select></div><div><label for="day">Maalinta</label><select id="day" name="day"></select></div></div>
+    <div class="fields"><div><label for="begin">Saacadda bilowga</label><input id="begin" name="start" type="time" required></div><div><label for="end">Saacadda dhammaadka</label><input id="end" name="end" type="time" required></div></div>
+    <p id="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button id="remove" class="danger" type="button" hidden>Tirtir</button><button id="cancel" class="secondary" type="button">Ka noqo</button><button class="primary" type="submit">Kaydi hawsha</button></div>
+  </form>
+</dialog>
+</body>
+</html>
