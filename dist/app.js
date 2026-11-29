@@ -7,7 +7,8 @@
     'Shaqo': ['#be690b', '#fff0da', '#854702'],
     'Gym': ['#208565', '#e2f6ed', '#145c46'],
     'Kubad': ['#c0467f', '#fbe7f2', '#8e2f5c'],
-    'Shakhsi': ['#657086', '#eef0f5', '#414d65']
+    'Shakhsi': ['#657086', '#eef0f5', '#414d65'],
+    'Nasasho': ['#16717c', '#ddf3f6', '#12545d']
   };
   const paths = {
     plus: '<path d="M12 5v14M5 12h14"/>',

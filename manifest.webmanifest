@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Magic Weekly Planner",
+  "short_name": "Magic",
+  "description": "Plan your week, tasks, and breaks.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf2e7",
+  "theme_color": "#55210d",
+  "icons": [
+    {"src": "/icons/magic-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/magic-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

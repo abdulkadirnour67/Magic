@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#55210d">
+<meta name="description" content="Create and manage your weekly schedule.">
+<title>Magic — Yearly Planner</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/magic-180.png">
+<link rel="icon" type="image/png" href="/icons/magic-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<body>
+<header class="top"><div class="shell top-inner">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span>Magic <span class="brand-spark" aria-hidden="true">✦</span></div>
+  <div class="account-actions">
+    <div class="zone"><i></i> Somalia time</div>
+    <span id="account-name" class="account-name" hidden></span>
+    <button id="add-profile-name" class="secondary" type="button" hidden>Add your name</button>
+    <button id="sign-in" class="secondary" type="button" disabled>Sign in</button>
+    <button id="sign-up" class="primary" type="button" disabled>Sign up</button>
+    <button id="sign-out" class="secondary" type="button" hidden>Sign out</button>
+  </div>
+</div></header>
+<main class="shell">
+  <section id="account-required" class="intro" hidden>
+    <div><h1>Your weekly planner</h1><p class="subtitle">Sign in or create an account to use your schedule.</p></div>
+  </section>
+  <div id="planner" hidden>
+    <section class="intro">
+      <div><p class="eyebrow"><span aria-hidden="true">▦</span> YEARLY PLANNER</p><h1>My schedule</h1><p class="subtitle">Your weekly schedule, Saturday through Friday.</p></div>
+      <div class="actions"><button id="print" class="secondary" type="button"><span data-icon="print"></span> Print</button><button id="add" class="primary" type="button"><span data-icon="plus"></span> Add task</button></div>
+    </section>
+    <section class="board" aria-labelledby="week-title">
+      <div class="board-head"><div class="week-title"><span class="week-icon" data-icon="calendar"></span><div><h2 id="week-title">Weekly schedule</h2><p id="week-range"></p></div></div><div id="count" class="count" aria-live="polite"></div></div>
+      <div class="filter-bar" aria-label="Schedule categories"><span class="filter-label"><span data-icon="filter"></span> Categories</span><div id="filters" class="filters"></div></div>
+      <div id="week" class="week"></div>
+    </section>
+    <section id="start" class="start" aria-labelledby="start-title"><div class="start-copy"><span class="start-icon" aria-hidden="true">✦</span><div><h2 id="start-title">Choose how to start</h2><p>You’re viewing the student example. Keep it or start with a blank schedule.</p></div></div><div class="actions"><button id="blank" class="secondary" type="button">Blank schedule</button><button id="sample" class="primary" type="button">Student example</button></div></section>
+  </div>
+  <footer><span id="save-note" hidden><span data-icon="save"></span> Your schedule is saved to your account.</span><span id="status" role="status">Checking your session…</span><button id="install-app" class="secondary" type="button" hidden>Install Magic</button></footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="task-form">
+    <div class="dialog-head"><h2 id="editor-title">Add task</h2><button id="close" class="icon-button" type="button" aria-label="Close"><span data-icon="close"></span></button></div>
+    <label for="task-name">Task name</label><input id="task-name" name="title" type="text" required maxlength="100" placeholder="e.g. Reading" autofocus>
+    <div class="fields"><div><label for="category">Category</label><select id="category" name="category"></select></div><div><label for="day">Day</label><select id="day" name="day"></select></div></div>
+    <div class="fields"><div><label for="begin">Start time</label><input id="begin" name="start" type="time" required></div><div><label for="end">End time</label><input id="end" name="end" type="time" required></div></div>
+    <p id="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button id="remove" class="danger" type="button" hidden>Delete</button><button id="cancel" class="secondary" type="button">Cancel</button><button class="primary" type="submit">Save task</button></div>
+  </form>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <form id="account-form">
+    <div class="dialog-head"><h2 id="account-title">Sign in</h2><button id="account-close" class="icon-button" type="button" aria-label="Close"><span data-icon="close"></span></button></div>
+    <p id="account-note" class="account-note">Use your Gmail address and your Magic password.</p>
+    <div id="signup-name" hidden>
+      <label for="new-account-name">Full name</label>
+      <input id="new-account-name" name="name" autocomplete="name" maxlength="80" disabled>
+    </div>
+    <label for="account-email">Gmail or email address</label>
+    <input id="account-email" name="email" type="email" autocomplete="username" placeholder="you@gmail.com" maxlength="254" required autofocus>
+    <label for="account-password">Magic password</label>
+    <input id="account-password" name="password" type="password" autocomplete="current-password" aria-describedby="account-note" maxlength="256" required>
+    <p id="account-error" class="form-error" role="alert" hidden></p>
+    <p><button id="forgot-password" class="secondary" type="button">Forgot password?</button></p>
+    <div class="dialog-actions"><button id="account-switch" class="secondary" type="button">Sign up</button><button id="account-submit" class="primary" type="submit">Sign in</button></div>
+  </form>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <form id="reset-form">
+    <div class="dialog-head"><h2 id="reset-title">Reset password</h2></div>
+    <div id="reset-email-fields">
+      <label for="reset-email">Account email</label>
+      <input id="reset-email" type="email" autocomplete="username" maxlength="254" required>
+    </div>
+    <div id="reset-password-fields" hidden>
+      <label for="reset-password">New Magic password</label>
+      <input id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled>
+    </div>
+    <p id="reset-feedback" class="account-note" role="status" hidden></p>
+    <div class="dialog-actions"><button id="reset-close" class="secondary" type="button">Close</button><button id="reset-submit" class="primary" type="submit">Send reset link</button></div>
+  </form>
+</dialog>
+<dialog id="profile-dialog" aria-labelledby="profile-title">
+  <form id="profile-form">
+    <div class="dialog-head"><h2 id="profile-title">Add your name</h2></div>
+    <label for="profile-name">Full name</label>
+    <input id="profile-name" autocomplete="name" maxlength="80" required autofocus>
+    <p id="profile-error" class="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button id="profile-cancel" class="secondary" type="button">Cancel</button><button id="profile-save" class="primary" type="submit">Save name</button></div>
+  </form>
+</dialog>
+</body>
+</html>
